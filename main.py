@@ -20,7 +20,8 @@ temperatura_dia = temperaturas.resample('MS').mean()
 temperatura_dia.index = temperatura_dia.index.strftime('%b') #transforma data em texto
 #grafico
 temperatura_dia.plot(marker='o')
-plt.title('Temperatura média diária em Natal (2025)')
+plt.title('Temperatura média mensal em Natal (2025)')
 plt.ylabel('°C')
+plt.xlabel('Mês')
 plt.grid()
 plt.show()
