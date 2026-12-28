@@ -13,15 +13,18 @@ total_climas = pd.concat(partes_climas)
 
 total_climas['Data'] = pd.to_datetime(total_climas['Data'])
 temperaturas = total_climas.set_index('Data')[coluna] 
-temperatura_dia = temperaturas.resample('YS').count()
-temperatura_dia.index = temperatura_dia.index.strftime('%Y') 
-print(temperatura_dia)
+horas_registradas = temperaturas.resample('MS').count()
+media_horas_mes = temperaturas.resample('MS').mean()
+meses_validos = media_horas_mes[horas_registradas>=570]
 
-# #grafico
-# temperatura_dia.plot(marker='o')
-# plt.title('Temperatura média mensal em Natal (2025)')
-# plt.ylabel('°C')
-# plt.xlabel('Mês')
-# plt.grid()
-# plt.show()
+#grafico
+for ano in range (2020,2026):
+    temperaturas_do_ano = meses_validos[meses_validos.index.year == ano]
+    plt.plot(temperaturas_do_ano.index.month, temperaturas_do_ano.values, marker = 'o', label = ano) #temperaturas...month = X // temperaturas...values = Y
+plt.title('Temperatura média mensal em Natal (2020-2025)')
+plt.xlabel('Mês')
+plt.ylabel('Temperatura (°C)')
+plt.xticks(range(1, 13)) #mostra os 12 meses
+plt.legend()
+plt.show()
 
